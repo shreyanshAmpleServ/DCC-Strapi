@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "consultation_bookings",
+  "info": {
+    "singularName": "consultation-booking",
+    "pluralName": "consultation-bookings",
+    "displayName": "ConsultationBooking",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string"
+    },
+    "message": {
+      "type": "text"
+    },
+    "otp_expires_at": {
+      "type": "datetime"
+    },
+    "email_verified_at": {
+      "type": "datetime"
+    },
+    "otp": {
+      "type": "biginteger",
+      "private": true
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

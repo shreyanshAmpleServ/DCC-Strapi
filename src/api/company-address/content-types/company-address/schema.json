@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "company_addresses",
+  "info": {
+    "singularName": "company-address",
+    "pluralName": "company-addresses",
+    "displayName": "CompanyAddress",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "address": {
+      "type": "text",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "label": {
+      "type": "text",
+      "required": true
+    },
+    "isDefault": {
+      "type": "boolean",
+      "default": false
+    },
+    "time": {
+      "type": "text"
+    }
+  }
+}

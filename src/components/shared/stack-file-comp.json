@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_stack_file_comps",
+  "info": {
+    "displayName": "StackFileComp"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "file": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    }
+  }
+}

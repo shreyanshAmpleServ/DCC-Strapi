@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_shared_quote_wrappers",
+  "info": {
+    "displayName": "QuoteWrapper",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    },
+    "renderBlock": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.render-block",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_carousel_buttons",
+  "info": {
+    "displayName": "ActionButton",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "link": {
+      "type": "text"
+    },
+    "article": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::article.article"
+    }
+  }
+}

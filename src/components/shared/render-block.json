@@ -1,0 +1,154 @@
+{
+  "collectionName": "components_shared_render_blocks",
+  "info": {
+    "displayName": "RenderBlock",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "enumeration",
+      "enum": [
+        "Half",
+        "Full",
+        "COLUMN-PERCENTAGE-5",
+        "COLUMN-PERCENTAGE-10",
+        "COLUMN-PERCENTAGE-15",
+        "COLUMN-PERCENTAGE-20",
+        "COLUMN-PERCENTAGE-25",
+        "COLUMN-PERCENTAGE-30",
+        "COLUMN-PERCENTAGE-35",
+        "COLUMN-PERCENTAGE-40",
+        "COLUMN-PERCENTAGE-45",
+        "COLUMN-PERCENTAGE-50",
+        "COLUMN-PERCENTAGE-55",
+        "COLUMN-PERCENTAGE-60",
+        "COLUMN-PERCENTAGE-65",
+        "COLUMN-PERCENTAGE-66",
+        "COLUMN-PERCENTAGE-34",
+        "COLUMN-PERCENTAGE-67",
+        "COLUMN-PERCENTAGE-33",
+        "COLUMN-PERCENTAGE-68",
+        "COLUMN-PERCENTAGE-32",
+        "COLUMN-PERCENTAGE-69",
+        "COLUMN-PERCENTAGE-31",
+        "COLUMN-PERCENTAGE-70",
+        "COLUMN-PERCENTAGE-75",
+        "COLUMN-PERCENTAGE-80",
+        "COLUMN-PERCENTAGE-85",
+        "COLUMN-PERCENTAGE-90",
+        "COLUMN-PERCENTAGE-95",
+        "COLUMN-PERCENTAGE-100"
+      ],
+      "default": "Half",
+      "required": true
+    },
+    "htmlCSSClasses": {
+      "type": "text"
+    },
+    "margin": {
+      "type": "enumeration",
+      "enum": [
+        "mt-1",
+        "mb-1",
+        "mt-1 mb-1",
+        "mt-2",
+        "mb-2",
+        "mt-2 mb-2",
+        "mt-3",
+        "mb-3",
+        "mt-3 mb-3",
+        "mt-4",
+        "mb-4",
+        "mt-4 mb-4",
+        "mt-5",
+        "mb-5",
+        "mt-5 mb-5"
+      ]
+    },
+    "fontSize": {
+      "type": "enumeration",
+      "enum": [
+        "font-size:10px",
+        "font-size:12px",
+        "font-size:15px",
+        "font-size:16px",
+        "font-size:18px",
+        "font-size:20px",
+        "font-size:22px",
+        "font-size:23px",
+        "font-size:24px",
+        "font-size:25px",
+        "font-size:1rem",
+        "font-size:2rem",
+        "font-size:3rem",
+        "font-size:4rem",
+        "font-size:5rem",
+        "font-size:6rem",
+        "font-size:26px",
+        "font-size:27px",
+        "font-size:28px",
+        "font-size:29px",
+        "font-size:30px",
+        "font-size:31px",
+        "font-size:32px",
+        "font-size:33px",
+        "font-size:34px",
+        "font-size:35px",
+        "font-size:36px",
+        "font-size:37px",
+        "font-size:38px",
+        "font-size:39px",
+        "font-size:40px",
+        "font-size:41px",
+        "font-size:42px",
+        "font-size:43px",
+        "font-size:44px",
+        "font-size:45px",
+        "font-size:46px",
+        "font-size:47px",
+        "font-size:48px",
+        "font-size:49px",
+        "font-size:50px"
+      ]
+    },
+    "padding": {
+      "type": "enumeration",
+      "enum": [
+        "pt-1",
+        "pb-1",
+        "pt-1 pb-1",
+        "pt-2",
+        "pb-2",
+        "pt-2 pb-2",
+        "pt-3",
+        "pb-3",
+        "pt-3 pb-3",
+        "pt-4",
+        "pb-4",
+        "pt-4 pb-4",
+        "pt-5",
+        "pb-5",
+        "pt-5 pb-5"
+      ]
+    },
+    "innerHtmlCSSClasses": {
+      "type": "text"
+    },
+    "innerStyleCSS": {
+      "type": "json"
+    },
+    "styleCSS": {
+      "type": "json"
+    },
+    "width": {
+      "type": "string"
+    },
+    "height": {
+      "type": "string"
+    },
+    "marginTop": {
+      "type": "string"
+    }
+  }
+}

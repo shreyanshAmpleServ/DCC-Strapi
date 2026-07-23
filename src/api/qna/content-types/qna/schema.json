@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "qnas",
+  "info": {
+    "singularName": "qna",
+    "pluralName": "qnas",
+    "displayName": "QNA",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "description": {
+      "type": "customField",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "customField": "plugin::ckeditor5.CKEditor"
+    },
+    "title": {
+      "type": "customField",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "customField": "plugin::ckeditor5.CKEditor"
+    }
+  }
+}

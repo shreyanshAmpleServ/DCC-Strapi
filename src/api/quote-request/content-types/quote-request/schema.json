@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quote_requests",
+  "info": {
+    "singularName": "quote-request",
+    "pluralName": "quote-requests",
+    "displayName": "QuoteRequest",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "biginteger",
+      "required": true
+    },
+    "service": {
+      "type": "string",
+      "required": true
+    },
+    "message": {
+      "type": "text",
+      "required": true
+    },
+    "otp_expires_at": {
+      "type": "datetime"
+    },
+    "email_verified_at": {
+      "type": "datetime"
+    },
+    "otp": {
+      "type": "biginteger",
+      "private": true
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

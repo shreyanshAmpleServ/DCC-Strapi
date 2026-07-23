@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_shared_media_wrappers",
+  "info": {
+    "displayName": "MediaWrapper",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "renderBlock": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.render-block",
+      "required": true
+    },
+    "thumbnail_image": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
+    }
+  }
+}

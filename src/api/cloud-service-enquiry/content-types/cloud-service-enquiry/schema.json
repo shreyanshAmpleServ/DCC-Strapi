@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cloud_service_enquiries",
+  "info": {
+    "singularName": "cloud-service-enquiry",
+    "pluralName": "cloud-service-enquiries",
+    "displayName": "CloudServiceEnquiry",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "position": {
+      "type": "string"
+    },
+    "otp_expires_at": {
+      "type": "datetime"
+    },
+    "otp": {
+      "type": "biginteger",
+      "private": true
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "email_verified_at": {
+      "type": "datetime"
+    },
+    "phone": {
+      "type": "string"
+    }
+  }
+}

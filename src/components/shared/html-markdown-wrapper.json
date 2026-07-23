@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_html_markdown_wrappers",
+  "info": {
+    "displayName": "HtmlMarkdownWrapper",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "body": {
+      "type": "customField",
+      "options": {
+        "preset": "defaultHtml"
+      },
+      "customField": "plugin::ckeditor5.CKEditor"
+    },
+    "renderBlock": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.render-block",
+      "required": true
+    }
+  }
+}

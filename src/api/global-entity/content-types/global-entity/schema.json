@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "global_entities",
+  "info": {
+    "singularName": "global-entity",
+    "pluralName": "global-entities",
+    "displayName": "GlobalEntity",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "key": {
+      "type": "uid",
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "value": {
+      "type": "text"
+    },
+    "singleMedia": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "richText": {
+      "type": "richtext"
+    },
+    "supportMedia": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos",
+        "audios",
+        "files"
+      ]
+    }
+  }
+}

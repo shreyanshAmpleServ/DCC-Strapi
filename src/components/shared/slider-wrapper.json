@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_shared_slider_wrappers",
+  "info": {
+    "displayName": "sliderWrapper",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "files": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "renderBlock": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.render-block",
+      "required": true
+    }
+  }
+}

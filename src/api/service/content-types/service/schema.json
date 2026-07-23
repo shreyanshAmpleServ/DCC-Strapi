@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "services",
+  "info": {
+    "singularName": "service",
+    "pluralName": "services",
+    "displayName": "Service",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "type": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "details": {
+      "type": "dynamiczone",
+      "components": [
+        "shared.core-service"
+      ],
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_shared_action_btn_wrappers",
+  "info": {
+    "displayName": "ActionBtnWrapper",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "link": {
+      "type": "string"
+    },
+    "article": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::article.article"
+    },
+    "renderBlock": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.render-block",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_personal_quote_request_details",
+  "info": {
+    "displayName": "PersonalQuoteRequestDetail",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "biginteger",
+      "required": true
+    },
+    "message": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

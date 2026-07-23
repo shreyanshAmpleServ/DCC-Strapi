@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_shared_stack_images",
+  "info": {
+    "displayName": "StackImages",
+    "icon": "stack",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "renderBlock": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.render-block",
+      "required": true
+    },
+    "files": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stack-file-comp"
+    }
+  }
+}

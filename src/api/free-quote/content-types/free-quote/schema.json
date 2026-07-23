@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "free_quotes",
+  "info": {
+    "singularName": "free-quote",
+    "pluralName": "free-quotes",
+    "displayName": "FreeQuote",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "message": {
+      "type": "text",
+      "required": true
+    },
+    "service": {
+      "type": "string"
+    }
+  }
+}
