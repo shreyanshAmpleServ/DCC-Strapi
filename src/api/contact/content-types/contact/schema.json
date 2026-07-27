@@ -30,6 +30,21 @@
     "message": {
       "type": "text",
       "required": true
+    },
+    "solution_of_interest": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "number_of_employees": {
+      "type": "string"
+    },
+    "preferred_contact_method": {
+      "type": "string"
+    },
+    "preferred_consultation_date": {
+      "type": "date"
     }
   }
 }
