@@ -640,13 +640,13 @@ module.exports = () => ({
     <h2 style="color: #333;">New Contact Submission</h2>
     <p>A new contact form has been submitted. Details:</p>
     <table style="width: 100%; border-collapse: collapse;">
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Name:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">\${data?.name}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Email:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">\${data?.email}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Phone:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">\${data?.phone}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Company:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">\${data?.company_name}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Solution of Interest:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">\${data?.solution_of_interest || 'N/A'}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Industry:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">\${data?.industry || 'N/A'}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Message:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">\${data?.message}</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Name:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.name}</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Email:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.email}</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Phone:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.phone}</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Company:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.company_name}</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Solution of Interest:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.solution_of_interest || 'N/A'}</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Industry:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.industry || 'N/A'}</td></tr>
+      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Message:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.message}</td></tr>
     </table>
   </div>
 </body>
@@ -663,9 +663,9 @@ module.exports = () => ({
 <body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
   <div style="max-width: 600px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px;">
     <h2 style="color: #333;">Thank you for contacting Double Click</h2>
-    <p>Hi \${data?.name},</p>
+    <p>Hi ${data?.name},</p>
     <p>We have successfully received your contact form submission. Our team will review your inquiry and get back to you shortly.</p>
-    <p><strong>Your Message:</strong><br/>\${data?.message}</p>
+    <p><strong>Your Message:</strong><br/>${data?.message}</p>
     <br/>
     <p>Best Regards,<br/>The Double Click Team</p>
   </div>
