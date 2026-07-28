@@ -629,46 +629,454 @@ module.exports = () => ({
   },
 
   async contactHTMLTemplate(data) {
+    const now = new Date();
+    const submittedDate = now.toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Africa/Dar_es_Salaam' });
+    const submittedTime = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Africa/Dar_es_Salaam' });
+    const submittedAt = `${submittedDate} at ${submittedTime} (EAT)`;
     return `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>New Contact Form Submission</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Enquiry – Double Click Consulting Limited</title>
+  <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+  <style>
+    /* ===== RESPONSIVE STYLES ===== */
+    @media only screen and (max-width: 480px) {
+      .email-container { width: 100% !important; border-radius: 0 !important; }
+      .header-cell { padding: 28px 20px 24px 20px !important; }
+      .header-title { font-size: 18px !important; }
+      .header-logo { width: 46px !important; height: 46px !important; line-height: 46px !important; }
+      .header-logo-text { font-size: 22px !important; }
+      .badge-cell { padding: 20px 16px 0 16px !important; }
+      .badge-inner { padding: 12px 14px !important; }
+      .badge-icon { width: 34px !important; height: 34px !important; line-height: 34px !important; }
+      .badge-title { font-size: 14px !important; }
+      .badge-date { font-size: 12px !important; }
+      .details-cell { padding: 20px 16px 8px 16px !important; }
+      .detail-label { padding: 10px 12px !important; font-size: 12px !important; }
+      .detail-value { padding: 10px 12px !important; font-size: 13px !important; }
+      .message-cell { padding: 16px 16px 24px 16px !important; }
+      .message-box { padding: 14px 16px !important; }
+      .cta-cell { padding: 0 16px 24px 16px !important; }
+      .cta-btn { display: block !important; text-align: center !important; padding: 14px 20px !important; }
+      .divider-cell { padding: 0 16px !important; }
+      .footer-cell { padding: 20px 16px 24px 16px !important; }
+    }
+    @media only screen and (min-width: 481px) and (max-width: 620px) {
+      .email-container { width: 100% !important; }
+      .header-cell { padding: 32px 28px 28px 28px !important; }
+      .badge-cell { padding: 24px 24px 0 24px !important; }
+      .details-cell { padding: 22px 24px 8px 24px !important; }
+      .message-cell { padding: 18px 24px 28px 24px !important; }
+      .cta-cell { padding: 0 24px 28px 24px !important; }
+      .divider-cell { padding: 0 24px !important; }
+      .footer-cell { padding: 22px 24px 28px 24px !important; }
+    }
+  </style>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
-  <div style="max-width: 600px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px;">
-    <h2 style="color: #333;">New Contact Submission</h2>
-    <p>A new contact form has been submitted. Details:</p>
-    <table style="width: 100%; border-collapse: collapse;">
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Name:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.name}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Email:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.email}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Phone:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.phone}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Company:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.company_name}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Solution of Interest:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.solution_of_interest || 'N/A'}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Industry:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.industry || 'N/A'}</td></tr>
-      <tr><td style="padding: 8px; border-bottom: 1px solid #ddd;"><strong>Message:</strong></td><td style="padding: 8px; border-bottom: 1px solid #ddd;">${data?.message}</td></tr>
-    </table>
-  </div>
+<body style="margin:0;padding:0;background-color:#eef1f7;font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+
+  <!-- Outer wrapper -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#eef1f7;padding:32px 16px;">
+    <tr>
+      <td align="center">
+
+        <!-- Email container -->
+        <table role="presentation" width="620" cellpadding="0" cellspacing="0" style="max-width:620px;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+
+          <!-- ===== HEADER with gradient ===== -->
+          <tr>
+            <td class="header-cell" style="background:linear-gradient(135deg,#1a1f36 0%,#2d3561 50%,#4f6ef7 100%);padding:40px 40px 32px 40px;text-align:center;">
+              <!-- Company Logo / Name -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center" style="padding-bottom:8px;">
+                    <div class="header-logo" style="width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,0.15);display:inline-block;line-height:56px;text-align:center;">
+                      <span class="header-logo-text" style="font-size:28px;font-weight:800;color:#ffffff;letter-spacing:-1px;">DC</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-bottom:4px;">
+                    <h1 class="header-title" style="margin:0;font-size:22px;font-weight:700;color:#ffffff;letter-spacing:0.5px;">Double Click Consulting Limited</h1>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== NOTIFICATION BADGE ===== -->
+          <tr>
+            <td class="badge-cell" style="background-color:#ffffff;padding:28px 40px 0 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td class="badge-inner" style="background:linear-gradient(135deg,#e8f0fe 0%,#f0f4ff 100%);border-radius:12px;padding:16px 20px;border-left:4px solid #4f6ef7;">
+                    <table role="presentation" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td style="vertical-align:middle;padding-right:14px;">
+                          <div class="badge-icon" style="width:40px;height:40px;border-radius:50%;background:#4f6ef7;text-align:center;line-height:40px;">
+                            <span style="font-size:18px;color:#ffffff;">&#9993;</span>
+                          </div>
+                        </td>
+                        <td style="vertical-align:middle;">
+                          <p class="badge-title" style="margin:0;font-size:16px;font-weight:700;color:#1a1f36;">New Website Enquiry Received</p>
+                          <p class="badge-date" style="margin:4px 0 0 0;font-size:13px;color:#6b7294;">&#128197; ${submittedAt}</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== CONTACT DETAILS ===== -->
+          <tr>
+            <td class="details-cell" style="background-color:#ffffff;padding:24px 40px 8px 40px;">
+              <p style="margin:0 0 16px 0;font-size:13px;font-weight:600;color:#6b7294;text-transform:uppercase;letter-spacing:1.5px;">Contact Details</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-radius:12px;overflow:hidden;border:1px solid #e8ebf3;">
+                <!-- Name -->
+                <tr>
+                  <td style="padding:14px 16px;background-color:#fafbfe;width:42%;border-bottom:1px solid #e8ebf3;">
+                    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                      <td style="vertical-align:middle;padding-right:10px;"><span style="font-size:16px;">&#128100;</span></td>
+                      <td style="vertical-align:middle;"><span style="font-size:13px;font-weight:600;color:#1a1f36;">Full Name</span></td>
+                    </tr></table>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;border-bottom:1px solid #e8ebf3;">
+                    <span style="font-size:14px;color:#2d3561;font-weight:500;">${data?.name || '—'}</span>
+                  </td>
+                </tr>
+                <!-- Email -->
+                <tr>
+                  <td style="padding:14px 16px;background-color:#fafbfe;border-bottom:1px solid #e8ebf3;">
+                    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                      <td style="vertical-align:middle;padding-right:10px;"><span style="font-size:16px;">&#9993;</span></td>
+                      <td style="vertical-align:middle;"><span style="font-size:13px;font-weight:600;color:#1a1f36;">Email Address</span></td>
+                    </tr></table>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;border-bottom:1px solid #e8ebf3;">
+                    <a href="mailto:${data?.email}" style="font-size:14px;color:#4f6ef7;text-decoration:none;font-weight:500;">${data?.email || '—'}</a>
+                  </td>
+                </tr>
+                <!-- Phone -->
+                <tr>
+                  <td style="padding:14px 16px;background-color:#fafbfe;border-bottom:1px solid #e8ebf3;">
+                    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                      <td style="vertical-align:middle;padding-right:10px;"><span style="font-size:16px;">&#128222;</span></td>
+                      <td style="vertical-align:middle;"><span style="font-size:13px;font-weight:600;color:#1a1f36;">Phone Number</span></td>
+                    </tr></table>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;border-bottom:1px solid #e8ebf3;">
+                    <a href="tel:${data?.phone}" style="font-size:14px;color:#4f6ef7;text-decoration:none;font-weight:500;">${data?.phone || '—'}</a>
+                  </td>
+                </tr>
+                <!-- Company -->
+                <tr>
+                  <td style="padding:14px 16px;background-color:#fafbfe;border-bottom:1px solid #e8ebf3;">
+                    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                      <td style="vertical-align:middle;padding-right:10px;"><span style="font-size:16px;">&#127970;</span></td>
+                      <td style="vertical-align:middle;"><span style="font-size:13px;font-weight:600;color:#1a1f36;">Company</span></td>
+                    </tr></table>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;border-bottom:1px solid #e8ebf3;">
+                    <span style="font-size:14px;color:#2d3561;font-weight:500;">${data?.company_name || '—'}</span>
+                  </td>
+                </tr>
+                <!-- Solution of Interest -->
+                <tr>
+                  <td style="padding:14px 16px;background-color:#fafbfe;border-bottom:1px solid #e8ebf3;">
+                    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                      <td style="vertical-align:middle;padding-right:10px;"><span style="font-size:16px;">&#128161;</span></td>
+                      <td style="vertical-align:middle;"><span style="font-size:13px;font-weight:600;color:#1a1f36;">Solution of Interest</span></td>
+                    </tr></table>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;border-bottom:1px solid #e8ebf3;">
+                    <span style="display:inline-block;padding:4px 12px;border-radius:20px;background:#e8f0fe;color:#4f6ef7;font-size:13px;font-weight:600;">${data?.solution_of_interest || 'N/A'}</span>
+                  </td>
+                </tr>
+                <!-- Industry -->
+                <tr>
+                  <td style="padding:14px 16px;background-color:#fafbfe;">
+                    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                      <td style="vertical-align:middle;padding-right:10px;"><span style="font-size:16px;">&#127981;</span></td>
+                      <td style="vertical-align:middle;"><span style="font-size:13px;font-weight:600;color:#1a1f36;">Industry</span></td>
+                    </tr></table>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;">
+                    <span style="display:inline-block;padding:4px 12px;border-radius:20px;background:#f0faf0;color:#2d8a4e;font-size:13px;font-weight:600;">${data?.industry || 'N/A'}</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== MESSAGE SECTION ===== -->
+          <tr>
+            <td class="message-cell" style="background-color:#ffffff;padding:20px 40px 32px 40px;">
+              <p style="margin:0 0 12px 0;font-size:13px;font-weight:600;color:#6b7294;text-transform:uppercase;letter-spacing:1.5px;">&#128172; Message</p>
+              <div class="message-box" style="background:#f8f9fc;border-radius:12px;padding:20px 24px;border:1px solid #e8ebf3;">
+                <p style="margin:0;font-size:14px;line-height:1.7;color:#3a3f5c;white-space:pre-wrap;">${data?.message || 'No message provided.'}</p>
+              </div>
+            </td>
+          </tr>
+
+
+          <!-- ===== DIVIDER ===== -->
+          <tr>
+            <td class="divider-cell" style="background-color:#ffffff;padding:0 40px;">
+              <div style="height:1px;background:linear-gradient(90deg,transparent,#e8ebf3,transparent);"></div>
+            </td>
+          </tr>
+
+          <!-- ===== FOOTER ===== -->
+          <tr>
+            <td class="footer-cell" style="background-color:#ffffff;padding:24px 40px 32px 40px;border-radius:0 0 16px 16px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center">
+                    <p style="margin:0 0 4px 0;font-size:14px;font-weight:700;color:#1a1f36;">Double Click Consulting Limited</p>
+                    <p style="margin:0 0 12px 0;font-size:12px;color:#9ca3c4;">Empowering businesses through innovative digital solutions</p>
+                    <p style="margin:0;font-size:12px;color:#9ca3c4;">
+                      &#127760; <a href="https://www.doubleclick.co.tz" style="color:#4f6ef7;text-decoration:none;">www.doubleclick.co.tz</a>
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top:16px;">
+                    <p style="margin:0;font-size:11px;color:#c0c5db;">This is an automated notification from your website contact form.</p>
+                    <p style="margin:4px 0 0 0;font-size:11px;color:#c0c5db;">&copy; ${new Date().getFullYear()} Double Click Consulting Limited. All rights reserved.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+        <!-- /Email container -->
+
+      </td>
+    </tr>
+  </table>
+  <!-- /Outer wrapper -->
+
 </body>
 </html>`;
   },
 
   async contactAckHTMLTemplate(data) {
+    const firstName = data?.name?.split(' ')[0] || 'there';
     return `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Thank you for contacting us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You – Double Click Consulting Limited</title>
+  <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+  <style>
+    @media only screen and (max-width: 480px) {
+      .ack-container { width: 100% !important; border-radius: 0 !important; }
+      .ack-header { padding: 28px 20px 24px 20px !important; }
+      .ack-header-title { font-size: 18px !important; }
+      .ack-logo { width: 46px !important; height: 46px !important; line-height: 46px !important; }
+      .ack-logo-text { font-size: 22px !important; }
+      .ack-greeting { padding: 24px 20px 0 20px !important; }
+      .ack-greeting-title { font-size: 22px !important; }
+      .ack-body { padding: 20px 20px 0 20px !important; }
+      .ack-summary { padding: 20px 20px 0 20px !important; }
+      .ack-summary-box { padding: 16px !important; }
+      .ack-steps { padding: 20px 20px 24px 20px !important; }
+      .ack-step-row td { padding: 8px 10px !important; }
+      .ack-cta-cell { padding: 0 20px 24px 20px !important; }
+      .ack-cta-btn { display: block !important; text-align: center !important; padding: 14px 20px !important; }
+      .ack-divider { padding: 0 20px !important; }
+      .ack-footer { padding: 20px 20px 24px 20px !important; }
+    }
+    @media only screen and (min-width: 481px) and (max-width: 620px) {
+      .ack-container { width: 100% !important; }
+      .ack-header { padding: 32px 28px 28px 28px !important; }
+      .ack-greeting { padding: 28px 28px 0 28px !important; }
+      .ack-body { padding: 22px 28px 0 28px !important; }
+      .ack-summary { padding: 22px 28px 0 28px !important; }
+      .ack-steps { padding: 22px 28px 28px 28px !important; }
+      .ack-cta-cell { padding: 0 28px 28px 28px !important; }
+      .ack-divider { padding: 0 28px !important; }
+      .ack-footer { padding: 22px 28px 28px 28px !important; }
+    }
+  </style>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
-  <div style="max-width: 600px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px;">
-    <h2 style="color: #333;">Thank you for contacting Double Click</h2>
-    <p>Hi ${data?.name},</p>
-    <p>We have successfully received your contact form submission. Our team will review your inquiry and get back to you shortly.</p>
-    <p><strong>Your Message:</strong><br/>${data?.message}</p>
-    <br/>
-    <p>Best Regards,<br/>The Double Click Team</p>
-  </div>
+<body style="margin:0;padding:0;background-color:#eef1f7;font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+
+  <!-- Outer wrapper -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#eef1f7;padding:32px 16px;">
+    <tr>
+      <td align="center">
+
+        <!-- Email container -->
+        <table class="ack-container" role="presentation" width="620" cellpadding="0" cellspacing="0" style="max-width:620px;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+
+          <!-- ===== HEADER ===== -->
+          <tr>
+            <td class="ack-header" style="background:linear-gradient(135deg,#1a1f36 0%,#2d3561 50%,#4f6ef7 100%);padding:40px 40px 32px 40px;text-align:center;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center" style="padding-bottom:8px;">
+                    <div class="ack-logo" style="width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,0.15);display:inline-block;line-height:56px;text-align:center;">
+                      <span class="ack-logo-text" style="font-size:28px;font-weight:800;color:#ffffff;letter-spacing:-1px;">DC</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center">
+                    <h1 class="ack-header-title" style="margin:0;font-size:22px;font-weight:700;color:#ffffff;letter-spacing:0.5px;">Double Click Consulting Limited</h1>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== GREETING ===== -->
+          <tr>
+            <td class="ack-greeting" style="background-color:#ffffff;padding:32px 40px 0 40px;text-align:center;">
+              <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#e8f0fe 0%,#d0e0ff 100%);display:inline-block;line-height:64px;text-align:center;margin-bottom:16px;">
+                <span style="font-size:30px;">&#9989;</span>
+              </div>
+              <h2 class="ack-greeting-title" style="margin:0 0 8px 0;font-size:24px;font-weight:700;color:#1a1f36;">Thank You, ${firstName}!</h2>
+              <p style="margin:0;font-size:15px;color:#6b7294;line-height:1.5;">We've received your enquiry and appreciate you reaching out to us.</p>
+            </td>
+          </tr>
+
+          <!-- ===== BODY TEXT ===== -->
+          <tr>
+            <td class="ack-body" style="background-color:#ffffff;padding:24px 40px 0 40px;">
+              <p style="margin:0;font-size:14px;line-height:1.7;color:#3a3f5c;">
+                Hi <strong>${firstName}</strong>,
+              </p>
+              <p style="margin:12px 0 0 0;font-size:14px;line-height:1.7;color:#3a3f5c;">
+                Your message has been successfully submitted. A member of our team will review your enquiry and get back to you as soon as possible — typically within <strong>24 business hours</strong>.
+              </p>
+            </td>
+          </tr>
+
+          <!-- ===== YOUR SUBMISSION SUMMARY ===== -->
+          <tr>
+            <td class="ack-summary" style="background-color:#ffffff;padding:24px 40px 0 40px;">
+              <p style="margin:0 0 12px 0;font-size:13px;font-weight:600;color:#6b7294;text-transform:uppercase;letter-spacing:1.5px;">&#128203; Your Submission</p>
+              <div class="ack-summary-box" style="background:#f8f9fc;border-radius:12px;padding:20px 24px;border:1px solid #e8ebf3;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="padding:0 0 10px 0;font-size:13px;color:#6b7294;font-weight:600;">Name</td>
+                    <td style="padding:0 0 10px 0;font-size:14px;color:#2d3561;font-weight:500;text-align:right;">${data?.name || '—'}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 0;border-top:1px solid #e8ebf3;font-size:13px;color:#6b7294;font-weight:600;">Email</td>
+                    <td style="padding:10px 0;border-top:1px solid #e8ebf3;font-size:14px;color:#4f6ef7;font-weight:500;text-align:right;">${data?.email || '—'}</td>
+                  </tr>
+                  ${data?.solution_of_interest ? `<tr>
+                    <td style="padding:10px 0;border-top:1px solid #e8ebf3;font-size:13px;color:#6b7294;font-weight:600;">Solution of Interest</td>
+                    <td style="padding:10px 0;border-top:1px solid #e8ebf3;font-size:14px;color:#2d3561;font-weight:500;text-align:right;">${data.solution_of_interest}</td>
+                  </tr>` : ''}
+                  <tr>
+                    <td colspan="2" style="padding:12px 0 0 0;border-top:1px solid #e8ebf3;">
+                      <p style="margin:0 0 4px 0;font-size:13px;color:#6b7294;font-weight:600;">Your Message</p>
+                      <p style="margin:0;font-size:14px;line-height:1.6;color:#3a3f5c;white-space:pre-wrap;">${data?.message || 'No message provided.'}</p>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+
+          <!-- ===== WHAT HAPPENS NEXT ===== -->
+          <tr>
+            <td class="ack-steps" style="background-color:#ffffff;padding:24px 40px 32px 40px;">
+              <p style="margin:0 0 16px 0;font-size:13px;font-weight:600;color:#6b7294;text-transform:uppercase;letter-spacing:1.5px;">&#128640; What Happens Next</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-radius:12px;overflow:hidden;border:1px solid #e8ebf3;">
+                <tr class="ack-step-row">
+                  <td style="padding:14px 16px;background-color:#fafbfe;width:44px;border-bottom:1px solid #e8ebf3;vertical-align:top;text-align:center;">
+                    <div style="width:28px;height:28px;border-radius:50%;background:#4f6ef7;display:inline-block;line-height:28px;text-align:center;">
+                      <span style="font-size:13px;font-weight:700;color:#ffffff;">1</span>
+                    </div>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;border-bottom:1px solid #e8ebf3;">
+                    <p style="margin:0;font-size:14px;font-weight:600;color:#1a1f36;">Enquiry Received</p>
+                    <p style="margin:4px 0 0 0;font-size:13px;color:#6b7294;line-height:1.5;">Your submission has been logged and forwarded to our consulting team.</p>
+                  </td>
+                </tr>
+                <tr class="ack-step-row">
+                  <td style="padding:14px 16px;background-color:#fafbfe;border-bottom:1px solid #e8ebf3;vertical-align:top;text-align:center;">
+                    <div style="width:28px;height:28px;border-radius:50%;background:#e8f0fe;display:inline-block;line-height:28px;text-align:center;">
+                      <span style="font-size:13px;font-weight:700;color:#4f6ef7;">2</span>
+                    </div>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;border-bottom:1px solid #e8ebf3;">
+                    <p style="margin:0;font-size:14px;font-weight:600;color:#1a1f36;">Team Review</p>
+                    <p style="margin:4px 0 0 0;font-size:13px;color:#6b7294;line-height:1.5;">A specialist will review your requirements and prepare a tailored response.</p>
+                  </td>
+                </tr>
+                <tr class="ack-step-row">
+                  <td style="padding:14px 16px;background-color:#fafbfe;vertical-align:top;text-align:center;">
+                    <div style="width:28px;height:28px;border-radius:50%;background:#e8f0fe;display:inline-block;line-height:28px;text-align:center;">
+                      <span style="font-size:13px;font-weight:700;color:#4f6ef7;">3</span>
+                    </div>
+                  </td>
+                  <td style="padding:14px 16px;background-color:#ffffff;">
+                    <p style="margin:0;font-size:14px;font-weight:600;color:#1a1f36;">Personal Follow-Up</p>
+                    <p style="margin:4px 0 0 0;font-size:13px;color:#6b7294;line-height:1.5;">We'll reach out via email or phone within 24 business hours.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== CTA BUTTON ===== -->
+          <tr>
+            <td class="ack-cta-cell" style="background-color:#ffffff;padding:0 40px 32px 40px;text-align:center;">
+              <a class="ack-cta-btn" href="https://www.doubleclick.co.tz" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f6ef7 0%,#6c8cff 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;letter-spacing:0.3px;box-shadow:0 4px 14px rgba(79,110,247,0.35);">
+                Visit Our Website &rarr;
+              </a>
+            </td>
+          </tr>
+
+          <!-- ===== DIVIDER ===== -->
+          <tr>
+            <td class="ack-divider" style="background-color:#ffffff;padding:0 40px;">
+              <div style="height:1px;background:linear-gradient(90deg,transparent,#e8ebf3,transparent);"></div>
+            </td>
+          </tr>
+
+          <!-- ===== FOOTER ===== -->
+          <tr>
+            <td class="ack-footer" style="background-color:#ffffff;padding:24px 40px 32px 40px;border-radius:0 0 16px 16px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center">
+                    <p style="margin:0 0 4px 0;font-size:14px;font-weight:700;color:#1a1f36;">Double Click Consulting Limited</p>
+                    <p style="margin:0 0 12px 0;font-size:12px;color:#9ca3c4;">Empowering businesses through innovative digital solutions</p>
+                    <p style="margin:0;font-size:12px;color:#9ca3c4;">
+                      &#127760; <a href="https://www.doubleclick.co.tz" style="color:#4f6ef7;text-decoration:none;">www.doubleclick.co.tz</a>
+                    </p>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top:16px;">
+                    <p style="margin:0;font-size:11px;color:#c0c5db;">You are receiving this email because you submitted an enquiry on our website.</p>
+                    <p style="margin:4px 0 0 0;font-size:11px;color:#c0c5db;">&copy; ${new Date().getFullYear()} Double Click Consulting Limited. All rights reserved.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+        <!-- /Email container -->
+
+      </td>
+    </tr>
+  </table>
+  <!-- /Outer wrapper -->
+
 </body>
 </html>`;
   },
